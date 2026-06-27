@@ -1,17 +1,227 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MiMapaRutas</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MiMapaRutas</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#08131d;
+color:white;
+overflow:hidden;
+}
+
+header{
+height:70px;
+background:#0f1c28;
+display:flex;
+align-items:center;
+padding:0 20px;
+border-bottom:1px solid #233446;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#18d08f;
+}
+
+.container{
+display:flex;
+height:calc(100vh - 70px);
+}
+
+.left{
+width:320px;
+background:#101d2a;
+border-right:1px solid #223547;
+padding:20px;
+overflow:auto;
+}
+
+.right{
+width:330px;
+background:#101d2a;
+border-left:1px solid #223547;
+padding:20px;
+overflow:auto;
+}
+
+.center{
+flex:1;
+position:relative;
+background:#0a1016;
+}
+
+#map{
+position:absolute;
+inset:0;
+}
+
+.panelTitle{
+font-size:22px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.button{
+
+background:#19c98a;
+padding:14px;
+border-radius:12px;
+margin-bottom:15px;
+text-align:center;
+cursor:pointer;
+font-weight:bold;
+
+}
+
+.route{
+
+background:#172534;
+padding:15px;
+border-radius:12px;
+margin-bottom:12px;
+
+}
+
+.bottomProfile{
+
+position:absolute;
+left:25px;
+bottom:25px;
+width:500px;
+height:170px;
+background:#09141d;
+border-radius:18px;
+padding:20px;
+box-shadow:0 0 25px rgba(0,0,0,.4);
+
+}
+
+.profileGraph{
+
+margin-top:15px;
+height:90px;
+background:linear-gradient(180deg,#ff5d2f,#f0b000,#18d08f);
+clip-path:polygon(0% 100%,5% 90%,10% 80%,15% 70%,20% 45%,30% 20%,40% 40%,50% 30%,60% 50%,70% 60%,80% 70%,90% 85%,100% 100%);
+
+}
+
+</style>
+
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css"
+/>
+
 </head>
-<body style="background:#0f172a;color:white;font-family:Arial;text-align:center;margin-top:100px;">
 
-<h1>🚶 MiMapaRutas</h1>
+<body>
 
-<p>Version 1.0</p>
+<header>
 
-<p>The project is running correctly.</p>
+<div class="logo">
+MiMapaRutas
+</div>
+
+</header>
+
+<div class="container">
+
+<div class="left">
+
+<div class="panelTitle">
+Rutas
+</div>
+
+<div class="button">
++ Importar GPX
+</div>
+
+<div class="route">
+Ruta 1
+</div>
+
+<div class="route">
+Ruta 2
+</div>
+
+<div class="route">
+Ruta 3
+</div>
+
+</div>
+
+<div class="center">
+
+<div id="map"></div>
+
+<div class="bottomProfile">
+
+<h3>Perfil de elevación</h3>
+
+<div class="profileGraph"></div>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="panelTitle">
+Herramientas
+</div>
+
+<div class="button">
+Mapa
+</div>
+
+<div class="button">
+Satélite
+</div>
+
+<div class="button">
+Relieve
+</div>
+
+<div class="button">
+Mapa calor
+</div>
+
+<div class="button">
+Vista 3D
+</div>
+
+</div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+const map=L.map('map').setView([41.387,2.170],10);
+
+L.tileLayer(
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+{
+maxZoom:20,
+attribution:'© OpenStreetMap'
+}
+).addTo(map);
+
+</script>
 
 </body>
 </html>
